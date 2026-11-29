@@ -55,7 +55,8 @@ sources:
 
 # ---------- 2. 输出 ----------
 output:
-  live_txt: live.txt          # 主文件（DIYP / TVBox / 电视直播软件通用格式）
+  live_txt: live.txt          # 主文件（订阅地址指向它，别改名，改了播放器要重填）
+  live_txt_format: m3u        # 主文件内容格式：m3u = 标准 M3U/M3U8 播放列表；txt = 分类,#genre# 格式
   m3u: live.m3u               # 附带一份 m3u，PotPlayer / VLC 直接用
   split_dir: channels         # 按分类拆成单个 txt，放在这个目录；留空 "" 则不拆
   encoding: utf-8             # 别改，播放器基本都吃 utf-8

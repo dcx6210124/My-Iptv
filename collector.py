@@ -75,6 +75,7 @@ DEFAULT_CONFIG = {
     "sources": [],
     "output": {
         "live_txt": "live.txt",
+        "live_txt_format": "m3u",
         "m3u": "live.m3u",
         "split_dir": "channels",
         "encoding": "utf-8",
@@ -831,15 +832,24 @@ def write_txt(path: Path, groups, encoding: str) -> int:
     return count
 
 
+def make_tvg_id(name: str) -> str:
+    """标准 m3u 的 tvg-id：只留字母数字（CCTV-1 → CCTV1）；纯中文名返回空，不写这个属性"""
+    return re.sub(r"[^0-9A-Za-z]", "", name)
+
+
 def write_m3u(path: Path, groups, encoding: str) -> int:
-    lines = ['#EXTM3U x-tvg-url=""']
+    """标准 M3U/M3U8 播放列表（UTF-8，带 #EXTM3U 头），DIYP / TVBox / PotPlayer / VLC 通用"""
+    lines = ["#EXTM3U"]
     count = 0
     for cat, chans in groups:
         for name, srcs in chans:
-            for s in srcs:
+            tid = make_tvg_id(name)
+            tid_attr = f' tvg-id="{tid}"' if tid else ""
+            for i, s in enumerate(srcs):
+                disp = name if i == 0 else f"{name} 备用{i + 1}"
                 logo = f' tvg-logo="{s.logo}"' if s.logo else ""
                 lines.append(
-                    f'#EXTINF:-1 tvg-name="{name}"{logo} group-title="{cat}",{name}'
+                    f'#EXTINF:-1{tid_attr} tvg-name="{disp}"{logo} group-title="{cat}",{disp}'
                 )
                 lines.append(s.url)
                 count += 1
@@ -1074,7 +1084,11 @@ def main() -> None:
     enc = out_cfg.get("encoding", "utf-8")
 
     txt_path = cwd / out_cfg["live_txt"]
-    n_txt = write_txt(txt_path, groups, enc)
+    fmt = str(out_cfg.get("live_txt_format", "m3u")).lower()
+    if fmt in ("m3u", "m3u8"):
+        n_txt = write_m3u(txt_path, groups, enc)
+    else:
+        n_txt = write_txt(txt_path, groups, enc)
 
     m3u_path = cwd / out_cfg.get("m3u", "live.m3u")
     write_m3u(m3u_path, groups, enc)
