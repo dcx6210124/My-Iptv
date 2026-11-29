@@ -1,0 +1,148 @@
+# ==========================================================
+#  IPTV 直播源采集器 配置文件
+#  改完直接跑 collector.py 即可，不需要改代码
+# ==========================================================
+
+# ---------- 1. 源列表 ----------
+# 全部为 GitHub 公开源（raw 直链）。失效的可以置 enabled: false 或直接删掉
+# 想加新源：name 随便写，url 填 raw 地址即可，格式 m3u / txt 自动识别
+sources:
+  - name: Guovin/iptv-api        # 国内源，量大、已带分组，质量较高
+    url: https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u
+    enabled: true
+  - name: fanmingming/live IPv4  # 老牌源，央视/卫视稳
+    url: https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/index.m3u
+    enabled: true
+  - name: fanmingming/live IPv6  # IPv6 专线，家里有 IPv6 会很流畅
+    url: https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/ipv6.m3u
+    enabled: true
+  - name: YanG-1989/m3u
+    url: https://raw.githubusercontent.com/YanG-1989/m3u/main/Gather.m3u
+    enabled: true
+  - name: Kimentanm/aptv
+    url: https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u
+    enabled: true
+  - name: vbskycn/iptv
+    url: https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u
+    enabled: true
+  - name: zbefine/iptv
+    url: https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u
+    enabled: true
+  - name: hujingguang/ChinaIPTV
+    url: https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8
+    enabled: true
+  - name: ssili126/tv (txt)
+    url: https://raw.githubusercontent.com/ssili126/tv/main/itvlist.txt
+    enabled: true
+  - name: iptv-org 中国
+    url: https://raw.githubusercontent.com/iptv-org/iptv/master/streams/cn.m3u
+    enabled: true
+  - name: iptv-org 中国香港
+    url: https://raw.githubusercontent.com/iptv-org/iptv/master/streams/hk.m3u
+    enabled: true
+  - name: iptv-org 中国台湾
+    url: https://raw.githubusercontent.com/iptv-org/iptv/master/streams/tw.m3u
+    enabled: true
+  - name: iptv-org 中国澳门
+    url: https://raw.githubusercontent.com/iptv-org/iptv/master/streams/mo.m3u
+    enabled: true
+  - name: iptv-org 日本
+    url: https://raw.githubusercontent.com/iptv-org/iptv/master/streams/jp.m3u
+    enabled: true
+  - name: iptv-org 韩国
+    url: https://raw.githubusercontent.com/iptv-org/iptv/master/streams/kr.m3u
+    enabled: true
+
+# ---------- 2. 输出 ----------
+output:
+  live_txt: live.txt          # 主文件（DIYP / TVBox / 电视直播软件通用格式）
+  m3u: live.m3u               # 附带一份 m3u，PotPlayer / VLC 直接用
+  split_dir: channels         # 按分类拆成单个 txt，放在这个目录；留空 "" 则不拆
+  encoding: utf-8             # 别改，播放器基本都吃 utf-8
+  max_sources_per_channel: 2  # 同一个频道最多保留几个源（保留最快的几个）
+
+# ---------- 3. 筛选 ----------
+filter:
+  # strict = 只要名称里明确写了 1080P/4K 的
+  # prefer = 1080P/4K 优先，没标分辨率的也保留（推荐，标了分辨率的源其实不多）
+  # off    = 不做分辨率筛选
+  resolution_mode: prefer
+  exclude_keywords:      # 名称里含这些词直接丢掉
+    - 测试
+    - test
+    - 示例
+    - sample
+    - 成人
+    - 福利
+    - 午夜
+    - 赌博
+    - 彩票
+    - 购物
+    - 公告
+    - 敬请
+    - 即将
+    - 节目预告
+    - 无信号
+    - coming soon
+  drop_geo_blocked: true   # 丢掉标了 [Geo-blocked]（地区锁）的源
+  exclude_vod_files: true  # 丢掉 .mp4/.mkv 这类点播直链（短视频、回放冒充直播的很多）
+  # 这些域名多是"个人轮播直播间"，不是正经频道，排序时往后放（不会删除）
+  low_priority_domains: [huya, douyu, metshop, yy.com, bilibili, kuaishou]
+
+# ---------- 4. 测速（决定"卡不卡"的核心） ----------
+probe:
+  enabled: true
+  workers: 64            # 并发数，家里宽带上限 100 左右够了
+  timeout: 10            # 单源超时（秒）
+  retries: 1             # 超时/连接失败重试次数（0 = 不重试，跑得更快）
+  direct_connection: true # 测速强制直连、不走系统代理（直播源走代理基本全废）
+  sample_bytes: 262144   # 每个源拉多少字节来算速度（256KB，约 1~2 秒真实流量）
+  min_kbps: 300          # 通用最低速度门槛（KB/s），300 ≈ 2.4Mbps，够 1080P
+  min_kbps_floor: 120    # 绝对地板（KB/s）：低于这个值直接判死，再能跟上也算卡
+  stream_ratio: 0.85     # 分片下载耗时 ≤ 分片时长×该比例 → 认定能实时跟上不卡
+  min_kbps_by_res:       # 按分辨率分档，4K 要更高
+    4K: 1500
+    1080P: 500
+    720P: 300
+  max_total: 1500         # 本次最多测多少个源（1500 大约 2 分钟跑完）
+  core_per_channel: 6     # 央视/卫视/体育这些重点分类，每个频道最多测 6 个备用源
+  tail_per_channel: 2     # 地方台/其他这类长尾，每个频道最多测 2 个
+  tail_categories: [地方台, 其他]   # 哪些分类算长尾（限流用）
+  tail_quota: 0.25        # 长尾最多占 25% 的测速名额，其余优先给重点频道
+  exclude_vod: true       # 排除点播（电影回放）而不是直播的 m3u8
+
+# ---------- 5. 分类规则 ----------
+# 从上到下匹配，命中即停 —— 所以顺序很重要：
+# NBA 必须排在体育前面，体育必须排在央视前面（否则 CCTV-5 会被归到央视）
+categories:
+  - name: NBA直播
+    match: [nba, 篮球, cba, 篮球公园, basketball]
+  - name: 体育频道
+    match: [体育, cctv5, cctv-5, 五星体育, 劲爆体育, 足球, 网球, 高尔夫, 台球, 赛事, sport, espn, 体育赛事]
+  - name: 电影频道
+    match: [电影, cctv6, cctv-6, 影迷, 影院, 剧场, hbo, star movies, cinemax, 动作电影, movie, 家庭影院]
+  - name: 少儿动画
+    match: [少儿, 卡通, 动画, 动漫, 哈哈, 金鹰卡通, 优漫, 嘉佳, kid, cartoon, anime, 幼教]
+  - name: 纪录科教
+    match: [纪录, 纪实, 科教, 探索, discovery, 地理, 人文, 百家讲坛, 读书, 法制, 社会与法]
+  - name: 央视TV
+    match: [cctv, 央视, cgtn, cetv, 中央, 中国教育, 央视频]
+  - name: 各省卫视
+    # 只认"卫视"二字 —— 别把省份名放进来，否则广东体育/广东珠江全会被当成卫视
+    match: [卫视]
+  - name: 港澳台
+    match: [香港, 澳门, 台湾, 港台, tvb, 翡翠, 明珠, 凤凰, 亚视, 澳视, 莲花, 民视, 中视, 华视, 台视, 东森, 三立, 中天, 年代, tvbs, 非凡, 龙华, viutv, 无线, rthk, 天映, 星岛, 靖天, 八大, 纬来, now tv, now宽频, hoy tv, hoy 77]
+  - name: 日本
+    match: [日本, nhk, 富士, 朝日, 东京, 关西, wowow, 日テレ, テレビ, 放送, japan, tokyo, fuji, nippon, animax]
+  - name: 韩国
+    match: [韩国, kbs, mbc, sbs, 首尔, korea, jtbc, ytn, mnet, arirang]
+  - name: 其他境外
+    match: [新加坡, 泰国, 越南, 马来, 印度, 印尼, 菲律宾, 缅甸, 柬埔寨, singapore, thai, vietnam, malaysia, india, indonesia, philippines, 美国, 英国, 欧洲, 俄罗斯, 法国, 德国, bbc, cnn, al jazeera]
+  - name: 音乐频道
+    match: [音乐, 演唱会, mtv, music, 音悦, 魅力音乐, 音乐现场]
+  - name: 地方台
+    match: [都市, 新闻综合, 公共, 影视, 生活, 经济, 交通, 综合, 新闻, 文体, 农业, 农村, 城市, 湖南, 浙江, 江苏, 北京, 上海, 广东, 深圳, 山东, 安徽, 四川, 湖北, 河南, 河北, 江西, 福建, 辽宁, 黑龙江, 吉林, 陕西, 甘肃, 山西, 云南, 贵州, 广西, 海南, 内蒙古, 宁夏, 青海, 新疆, 西藏, 天津, 重庆, 厦门]
+  - name: 其他
+    match: []
+
+fallback_category: 其他
