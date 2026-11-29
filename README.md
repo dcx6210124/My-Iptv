@@ -42,22 +42,26 @@ python collector.py
 
 | 文件 | 说明 |
 | --- | --- |
-| `live.txt` | **主文件**。`分组,#genre#` + `频道名,地址`，DIYP、TVBox、电视家、PotPlayer 都认 |
-| `live.m3u` | 带 `group-title` 的 m3u，VLC、Kodi、iOS 播放器用这个 |
+| `live.txt` | **主文件（订阅地址指向它）**。默认内容为标准 M3U 播放列表，UTF-8 编码 |
+| `live.m3u` | 内容与 `live.txt` 相同，给按扩展名判断的播放器用 |
 | `channels/*.txt` | 按分类拆开的单文件，只想要央视就单独拿 `央视TV.txt` |
 | `report.md` | 本次更新报告：存活率、各分类数量、最快的 15 条线路 |
 | `stats.json` | 同上，机器可读 |
 
-`live.txt` 长这样：
+`live.txt` 现在长这样（标准 M3U，带 `#EXTM3U` 头）：
 
 ```
-央视TV,#genre#
-CCTV-1 综合,http://xxx/live.m3u8
-CCTV-13 新闻,http://xxx/live.m3u8
-
-各省卫视,#genre#
-湖南卫视,http://xxx/live.m3u8
+#EXTM3U
+#EXTINF:-1 tvg-id="CCTV1" tvg-name="CCTV-1" tvg-logo="http://xxx/CCTV-1.png" group-title="央视TV",CCTV-1
+http://xxx/live/cctv1.m3u8
+#EXTINF:-1 tvg-id="CCTV13" tvg-name="CCTV-13" tvg-logo="http://xxx/CCTV-13.png" group-title="央视TV",CCTV-13
+http://xxx/live/cctv13.m3u8
 ```
+
+字段说明：`tvg-id` 供 EPG 匹配（纯中文台名会省略该属性），`tvg-name` 显示名，
+`tvg-logo` 台标，`group-title` 分类名。同一频道的备用源会自动加「备用2」后缀，避免播放器里出现重名。
+
+**想换回旧的 `分组,#genre#` 格式**：改 `config.yaml` 里的 `output.live_txt_format: txt` 即可，不用动代码。
 
 ---
 
