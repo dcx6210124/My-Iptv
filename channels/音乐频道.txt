@@ -1,3 +1,2 @@
 音乐现场,https://satellitepull.cnr.cn/live/wx32nmgyygb/playlist.m3u8
-音乐欣赏,http://61.221.215.25:8800/hls/49/index.m3u8
 MTV,http://103.255.250.188:5002/cs18.m3u8?channel=zhongying&gid=cs18&token=guoziyun
