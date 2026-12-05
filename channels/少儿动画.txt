@@ -3,9 +3,9 @@
 黑龙江少儿,https://ls.qingting.fm/live/4972/64k.m3u8
 七龙珠,https://live.ottiptv.cc/huya/11601966
 七龙珠,https://live.metshop.top/huya/11601966
-中华小当家,https://live.metshop.top/huya/11342413
 中华小当家,https://live.ottiptv.cc/huya/11342413
-猫和老鼠,https://live.metshop.top/huya/11352879
+中华小当家,https://live.metshop.top/huya/11342413
 猫和老鼠,https://live.ottiptv.cc/huya/11352879
+猫和老鼠,https://live.metshop.top/huya/11352879
 Cartoon Network HD,http://103.255.250.188:5002/cs25.m3u8?channel=zhongying&gid=cs25&token=guoziyun
 EBS kids (400p),https://ebsonair.ebs.co.kr/ebsufamilypc/familypc1m/playlist.m3u8
