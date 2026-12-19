@@ -1,9 +1,9 @@
 {
   "source_total": 15,
   "source_ok": 15,
-  "raw": 4439,
-  "after_clean": 3840,
+  "raw": 4438,
+  "after_clean": 3836,
   "probed": 1500,
-  "alive": 355,
-  "updated_at": "2026-12-19T05:18:04+08:00"
+  "alive": 372,
+  "updated_at": "2026-12-20T04:26:45+08:00"
 }
