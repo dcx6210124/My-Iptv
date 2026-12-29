@@ -1,4 +1,5 @@
 浙江少儿,https://ali-m-l.cztv.com/channels/lantian/channel008/1080p.m3u8
+优漫卡通,http://t.061899.xyz/tl/tl.php?id=ymkt
 福州少儿,http://live.zohi.tv/video/s10001-fztv-4/index.m3u8
 黑龙江少儿,https://ls.qingting.fm/live/4972/64k.m3u8
 七龙珠,https://live.ottiptv.cc/huya/11601966
@@ -8,5 +9,5 @@
 中华小当家,https://live.ottiptv.cc/huya/11342413
 漫画解说,https://www.goodiptv.club/douyu/5907076
 韩国EBS少儿,http://ebsonairios.ebs.co.kr/ebsutablet500k/tablet500k/playlist.m3u8
-金鹰卡通,http://phoneqq.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPXFxX3Bob25lX2xpdmUmZXM9MTc5ODQzNDA0NiZ1dWlkPWRjYzhjOWI1MjM5MzQyZTY4NTg1ZTU3NDQzYWQxMjRjJnM9NzgxNDEzNTdhNDAwNjljYmQ0MjljYzcyN2M4MGRjNzEmdWlkPSZuZHY9aW9zLTYuNS4wJnY9MiZhcz0wJl9jYXJDb2RlPTA,/JYKTMPP360.m3u8
+金鹰卡通,http://phonehw.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWh3X3Bob25lJmVzPTE3OTg1MzQ1NDgmdXVpZD03NjA4MDhlMTQ2YWQ0Yzc0ODUwOWJlOTA3YWI3NTk1YSZzPWY0ZmZjOWMzYWQzMzE5N2M4Mzk5MjFjYmVhMTI2OWYzJnVpZD0mbmR2PWlvcy02LjUuMCZ2PTImYXM9MCZfY2FyQ29kZT0w/JYKTMPP360.m3u8
 EBS kids (400p),https://ebsonair.ebs.co.kr/ebsufamilypc/familypc1m/playlist.m3u8
